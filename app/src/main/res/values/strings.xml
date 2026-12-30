@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سِرّ</string>
+    <string name="slogan">خصوصيتنا تبدأ من أجهزتنا</string>
+    <string name="not_ready">نسخة تجريبية: المراسلة والتشفير لم تُضف بعد</string>
+</resources>
