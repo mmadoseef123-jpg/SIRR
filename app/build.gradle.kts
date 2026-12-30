@@ -6,25 +6,43 @@ plugins {
 
 android {
     namespace = "com.sirr.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.sirr.app"
-        minSdk = 26
-        targetSdk = 35
+        minSdk = 29
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
     }
-    buildFeatures { compose = true }
+
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+
+    buildFeatures { compose = true }
+
+    packaging {
+        resources {
+            excludes += setOf("libsignal_jni*.dylib", "signal_jni*.dll")
+        }
+        jniLibs {
+            excludes += "**/libsignal_jni_testing.so"
+        }
+    }
 }
 
+kotlin { jvmToolchain(21) }
+
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
-    implementation("androidx.activity:activity-compose:1.9.3")
+    val libsignal = "0.106.0"
+    implementation("org.signal:libsignal-android:$libsignal")
+    implementation("org.signal:libsignal-client:$libsignal")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+
+    implementation(platform("androidx.compose:compose-bom:2025.09.00"))
     implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.10.1")
 }
