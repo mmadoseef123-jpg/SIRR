@@ -16,6 +16,9 @@ android {
         versionName = "0.1.0"
         // Phones only: drop the x86 copies of the native libraries.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        // The CI emulator is x86_64; it is added only for instrumented tests.
+        if (project.hasProperty("emulatorTests")) ndk { abiFilters += "x86_64" }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Without a matching NDK the native libraries ship with debug symbols.
@@ -53,4 +56,7 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.09.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.10.1")
+
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
 }

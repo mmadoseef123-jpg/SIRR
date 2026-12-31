@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">سِرّ</string>
     <string name="slogan">خصوصيتنا تبدأ من أجهزتنا</string>
-    <string name="not_ready">نسخة تجريبية: المراسلة والتشفير لم تُضف بعد</string>
+    <string name="not_ready">نسخة تجريبية: المراسلة لم تُضف بعد</string>
 </resources>
