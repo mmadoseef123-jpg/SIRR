@@ -14,6 +14,14 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        // Phones only: drop the x86 copies of the native libraries.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+
+    // Without a matching NDK the native libraries ship with debug symbols.
+    System.getenv("ANDROID_NDK_LATEST_HOME")?.let {
+        ndkPath = it
+        ndkVersion = File(it).name
     }
 
     compileOptions {
@@ -26,7 +34,7 @@ android {
 
     packaging {
         resources {
-            excludes += setOf("libsignal_jni*.dylib", "signal_jni*.dll")
+            excludes += setOf("libsignal_jni*.dylib", "signal_jni*.dll", "libsignal_jni*.so")
         }
         jniLibs {
             excludes += "**/libsignal_jni_testing.so"
