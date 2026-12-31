@@ -14,8 +14,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        // Phones only: drop the x86 copies of the native libraries.
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        // 64-bit ARM phones only, to keep the download small on slow networks.
+        ndk { abiFilters += "arm64-v8a" }
         // The CI emulator is x86_64; it is added only for instrumented tests.
         if (project.hasProperty("emulatorTests")) ndk { abiFilters += "x86_64" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -40,6 +40,8 @@ android {
             excludes += setOf("libsignal_jni*.dylib", "signal_jni*.dll", "libsignal_jni*.so")
         }
         jniLibs {
+            // Compress native libraries inside the APK: smaller download.
+            useLegacyPackaging = true
             excludes += "**/libsignal_jni_testing.so"
         }
     }
